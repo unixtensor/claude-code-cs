@@ -39,18 +39,9 @@ Both scripts load the shared engine from [community-scripts/core](https://github
 Copy this folder to the Proxmox VE host, then run as root from the directory that contains it:
 
 ```bash
-bash claude-code/ct/claude-code.sh
+chmod +x ./claude-code/ct/claude-code.sh
+./claude-code/ct/claude-code.sh
 ```
-
-Run this way, the engine uses the local `install/claude-code-install.sh`. To run the script from a fork or branch instead, tell the engine where the scripts live:
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/unixtensor/claude-code-cs/refs/heads/main/ct/claude-code.sh)"
-```
-
-The first start asks you to sign in with a Claude subscription or an Anthropic Console account.
-
-If Claude Code's screen doesn't redraw after you resize your terminal, add `-P` to `su` (`su -P - claude -c ...`) so the session gets its own terminal.
 
 ## Updating
 
@@ -59,8 +50,6 @@ Claude Code installed from the apt package doesn't update itself. Inside the con
 ```bash
 apt update && apt full-upgrade
 ```
-
-The container's `update` command runs the same update, but it downloads `ct/claude-code.sh` from the repository the container was built from (community-scripts/DevScripts by default), so it only works once the script is there.
 
 ## Release channel
 
