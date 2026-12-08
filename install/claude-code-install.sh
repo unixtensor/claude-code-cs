@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # Copyright (c) 2021-2026 community-scripts ORG
-# Author: YourName (YourGitHubUsername)
-# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
+# Author: unixtensor
+# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
 # Source: https://github.com/anthropics/claude-code
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
