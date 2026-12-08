@@ -19,7 +19,6 @@ msg_ok "Installed Dependencies"
 
 msg_info "Creating User claude"
 useradd --shell /bin/bash --create-home claude
-install -d -o claude -g claude /home/claude/Projects
 msg_ok "Created User claude"
 
 msg_info "Setting up Claude Code Repository"
