@@ -45,4 +45,6 @@ build_container
 description
 
 msg_ok "Completed successfully!\n"
-echo -e "${CREATING}${GN}Claude Code setup has been successfully initialized!${CL}"
+echo -e "${CREATING}${GN}${APP}Claude Code setup has been successfully initialized!${CL}"
+echo -e "${INFO}${YW}It is recommended to use claude-code under the \"claude\" user.${CL}"
+echo -e "${INFO}${YW}E.G: su - claude -c claude${CL}"
