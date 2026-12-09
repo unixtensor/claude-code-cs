@@ -19,10 +19,11 @@ Inside the container, the install script:
 
 1. Updates Debian and installs `git`.
 2. Creates the user `claude` (`useradd --shell /bin/bash --create-home claude`) and the folder `/home/claude/Projects`.
-3. Adds Anthropic's signed apt repository (`stable` channel) and checks the signing key's fingerprint, `31DD DE24 DDFA B679 F42D 7BD2 BAA9 29FF 1A7E CACE`, before installing anything from it.
-4. Installs the `claude-code` package, which provides `/usr/bin/claude`.
+3. Asks whether to add `claude` to the `sudo` group. The default is no. If you answer yes, `passwd` then asks for a password for `claude` (see [sudo](#sudo)).
+4. Adds Anthropic's signed apt repository (`stable` channel) and checks the signing key's fingerprint, `31DD DE24 DDFA B679 F42D 7BD2 BAA9 29FF 1A7E CACE`, before installing anything from it.
+5. Installs the `claude-code` package, which provides `/usr/bin/claude`.
 
-The install script itself asks nothing. You sign in the first time you start `claude`.
+Apart from the `sudo` question and, after a yes, the password for `claude`, the install script asks nothing. You sign in the first time you start `claude`.
 
 ## Files
 
@@ -42,6 +43,16 @@ Copy this folder to the Proxmox VE host, then run as root from the directory tha
 chmod +x ./claude-code/ct/claude-code.sh
 ./claude-code/ct/claude-code.sh
 ```
+
+## sudo
+
+While it sets up the container, the install script asks:
+
+```text
+Add the user claude to the sudo group? <y/N>
+```
+
+The default is no, so pressing Enter leaves `claude` out of the `sudo` group.
 
 ## Updating
 

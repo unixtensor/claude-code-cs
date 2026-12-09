@@ -21,6 +21,27 @@ msg_info "Creating User claude"
 useradd --shell /bin/bash --create-home claude
 msg_ok "Created User claude"
 
+prompt="${var_claude_user_sudo:-}"
+[[ -n "$prompt" ]] || read -r -p "${TAB3}Add user claude to the sudo group? <y/N> " prompt || true
+if [[ "${prompt,,}" =~ ^(y|yes|true)$ ]]; then
+  msg_info "Adding User claude to the sudo group"
+  usermod -aG sudo claude
+  msg_ok "Added User claude to the sudo group"
+  # passwd asks for the password itself. A mistyped password gets another try instead
+  # of failing the install, and with no terminal (an unattended install) it is skipped.
+  password_set=no
+  for _ in 1 2 3; do
+    [[ -t 0 ]] || break
+    if passwd claude; then
+      password_set=yes
+      break
+    fi
+  done
+  if [[ "$password_set" == yes ]]; then
+    msg_ok "Set Password for User claude"
+  fi
+fi
+
 msg_info "Setting up Claude Code Repository"
 setup_deb822_repo \
   "claude-code" \
