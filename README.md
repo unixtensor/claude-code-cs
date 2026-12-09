@@ -9,7 +9,7 @@ A [community-scripts](https://community-scripts.org) style script that creates a
 | Setting | Value |
 | --- | --- |
 | OS | Debian 13 (trixie), unprivileged container |
-| CPU | 1 core |
+| CPU | 4 cores |
 | RAM | 4096 MB |
 | Swap | 512 MB (the Proxmox default; the script sets no swap value) |
 | Disk | 10 GB |
